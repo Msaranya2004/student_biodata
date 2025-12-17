@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Bio Data Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .container {
+            width: 550px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 15px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Bio-Data Form</h2>
+
+    <label>Student Name:</label>
+    <input type="text" id="name">
+
+    <label>Father Name:</label>
+    <input type="text" id="father">
+
+    <label>Mother Name:</label>
+    <input type="text" id="mother">
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob">
+
+    <label>Gender:</label>
+    <select id="gender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <label>Blood Group:</label>
+    <input type="text" id="blood">
+
+    <label>Siblings:</label>
+    <input type="text" id="siblings" placeholder="Eg: 1 Brother, 1 Sister">
+
+    <label>Qualification:</label>
+    <input type="text" id="qualification">
+
+    <label>Course:</label>
+    <input type="text" id="course">
+
+    <label>College Name:</label>
+    <input type="text" id="college">
+
+    <label>Email:</label>
+    <input type="email" id="email">
+
+    <label>Mobile Number:</label>
+    <input type="text" id="mobile">
+
+    <label>Address:</label>
+    <textarea id="address"></textarea>
+
+    <button onclick="downloadBiodata()">Submit & Download</button>
+</div>
+
+<script>
+function downloadBiodata() {
+
+    var data =
+`STUDENT BIO-DATA
+
+Student Name   : ${name.value}
+Father Name    : ${father.value}
+Mother Name    : ${mother.value}
+Date of Birth  : ${dob.value}
+Gender         : ${gender.value}
+Blood Group    : ${blood.value}
+Siblings       : ${siblings.value}
+Qualification  : ${qualification.value}
+Course         : ${course.value}
+College Name   : ${college.value}
+Email          : ${email.value}
+Mobile Number  : ${mobile.value}
+Address        : ${address.value}
+`;
+
+    var blob = new Blob([data], { type: "text/plain" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Student_Biodata.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>
